@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>skyline index</title>
+  <meta name="description" content="Explore global airport opportunity and forecast network dynamics with skyline index interactive intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="intel.css">
+</head>
+<body class="dashboard">
+  <!-- Top Bar -->
+  <h1 id="app-title" class="sr-only">Global Aviation Intelligence Map</h1>
+
+  <!-- Floating Pills Top Row -->
+  <div class="pills-header" id="pills-header">
+    <!-- (a) Brand Pill -->
+    <div class="nav-pill pill-brand" id="pill-brand">
+      <img src="logo.png" alt="skyline index logo" width="24" height="24" class="brand-logo">
+      <span class="brand-name">skyline index</span>
+    </div>
+
+    <!-- Mobile Menu Button (< 700px) -->
+    <button type="button" class="nav-pill pill-menu-btn" id="btn-mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="pills-right-group" id="pills-right-group">
+      <!-- (b) Tabs Pill -->
+      <nav class="nav-pill pill-tabs" id="pill-tabs" aria-label="Views">
+        <button type="button" class="nav-button active" id="tab-nav-map" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+          Map
+        </button>
+        <button type="button" class="nav-button" id="tab-nav-radar" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>
+            <path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/>
+            <path d="M12 3a9 9 0 0 1 9 9"/>
+            <path d="M12 12l5.5 -5.5"/>
+          </svg>
+          Radar
+        </button>
+        <button type="button" class="nav-button" id="tab-nav-intel" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Intelligence
+        </button>
+        <button type="button" class="nav-button" id="tab-nav-scenario" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v7l5 9H4l5-9z"/><line x1="9" y1="3" x2="15" y2="3"/>
+          </svg>
+          Scenario Lab
+        </button>
+        <button type="button" class="nav-button" id="tab-nav-method" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Methodology
+        </button>
+      </nav>
+
+      <!-- (c) Actions Pill -->
+      <div class="nav-pill pill-actions" id="pill-actions">
+        <button type="button" class="pill-action-btn" id="btn-open-compare">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><path d="M5 9v12"/><circle cx="19" cy="18" r="3"/><path d="M19 15V3"/></svg>
+          Compare airports
+        </button>
+        <button type="button" class="settings-toggle-btn" id="btn-copy-link" aria-label="Copy shareable link" title="Copy link to this view">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </button>
+        <button type="button" class="settings-toggle-btn" id="btn-settings-toggle" aria-label="Settings" title="Display and voice settings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <div class="settings-popover glass" id="settings-popover" style="display:none;" role="dialog" aria-label="Settings popover">
+          <div class="settings-popover-header">
+            <span>Settings</span>
+            <button type="button" class="settings-close-btn" id="btn-close-settings" aria-label="Close settings">&times;</button>
+          </div>
+          <div class="settings-group">
+            <div class="settings-row-label">
+              <label for="slider-transparency">Transparency</label>
+              <span id="transparency-val" class="settings-val-chip">45%</span>
+            </div>
+            <input type="range" id="slider-transparency" min="30" max="90" value="45" step="1" aria-label="Panel transparency">
+          </div>
+          <div class="settings-group">
+            <label for="h10-mode-select">2035 estimate</label>
+            <select id="h10-mode-select" class="settings-select" aria-label="2035 estimate mode">
+              <option value="damped">Validated (damped)</option>
+              <option value="raw">Raw ensemble (undamped)</option>
+            </select>
+          </div>
+          <div class="settings-group">
+            <label for="basemap-select">Basemap</label>
+            <select id="basemap-select" class="settings-select" aria-label="Basemap style">
+              <option value="dark">Dark (tiles + vector fallback)</option>
+              <option value="light">Light</option>
+              <option value="none">None (vector only)</option>
+            </select>
+          </div>
+          <div class="settings-group">
+            <label for="settings-voice-select">Voice</label>
+            <select id="settings-voice-select" class="settings-select" aria-label="Assistant voice"></select>
+            <div class="voice-fallback-msg" id="settings-voice-fallback" style="display:none;">British voice not available on this device</div>
+          </div>
+          <div class="settings-group" id="settings-group-smart-mode" style="display:none;">
+            <div class="settings-row-label">
+              <label for="toggle-smart-mode">Smart mode</label>
+              <span id="smart-mode-status" class="settings-val-chip" style="display:none;">warming up</span>
+            </div>
+            <label class="toggle-checkbox-label">
+              <input type="checkbox" id="toggle-smart-mode" aria-label="Toggle Smart Mode">
+              <span>Enable Needle parser</span>
+            </label>
+          </div>
+          <div class="settings-group">
+            <button type="button" class="reset-layout-btn" id="btn-reset-layout">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset layout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout" id="app-layout">
+
+  <div class="map-stage">
+    <!-- Ambience Overlays -->
+    <svg class="film-grain" aria-hidden="true">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
+    <div class="warm-glow glow-left" aria-hidden="true"></div>
+    <div class="warm-glow glow-right" aria-hidden="true"></div>
+    <svg class="ambience-arcs" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M -100 520 Q 380 180 980 400 T 1600 280" fill="none" stroke="#F2A93B" stroke-width="1.2" stroke-dasharray="6 14" opacity="0.06"/>
+      <path d="M 0 660 Q 640 320 1280 560 T 1700 440" fill="none" stroke="#F2A93B" stroke-width="1" stroke-dasharray="8 18" opacity="0.05"/>
+    </svg>
+
+    <!-- Map Canvas Container -->
+    <div id="map" class="map-canvas"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <!-- Mobile Filters Button -->
+    <button type="button" class="mobile-filters" id="btn-mobile-filters">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      Filters <span id="mobile-filter-count">(0)</span>
+    </button>
+
+    <!-- Left Floating Panel -->
+    <aside class="left-panel glass" id="left-panel" aria-label="Map filters">
+      <div class="panel-grip-handle" id="grip-left-panel" aria-label="Drag left panel" title="Drag to move, double click to reset"></div>
+      <button type="button" class="close-filters" id="btn-close-filters" aria-label="Close filters">&times;</button>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search IATA, airport, city or country" aria-label="Search airports, cities or countries" autocomplete="off">
+        <button type="button" id="btn-clear-search" class="clear-btn" aria-label="Clear search" style="display:none;">&times;</button>
+        <kbd id="search-kbd">&#9003;</kbd>
+      </div>
+      <div class="search-results" id="search-results" style="display:none;"></div>
+
+      <div class="panel-block">
+        <div class="panel-label-row">
+          <div class="panel-label">TIME HORIZON</div>
+          <span class="horizon-year" id="horizon-year-label" aria-live="polite">2025</span>
+        </div>
+        <div class="horizon-control" role="group" aria-label="Time horizon">
+          <button type="button" class="horizon-option selected active" id="btn-horizon-present" data-horizon="present" aria-pressed="true">Current</button>
+          <button type="button" class="horizon-option" id="btn-horizon-h5" data-horizon="h5" aria-pressed="false">+5 years</button>
+          <button type="button" class="horizon-option" id="btn-horizon-h10" data-horizon="h10" aria-pressed="false">+10 years</button>
+        </div>
+        <div class="horizon-row">
+          <div class="horizon-status-chip" id="horizon-status-chip">Baseline &middot; 2025</div>
+          <button type="button" class="horizon-play" id="btn-horizon-play" aria-pressed="false" aria-label="Play time-lapse 2025 to 2035" title="Animate 2025 to 2035">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Play</span>
+          </button>
+          <label class="loop-label" title="Loop the time-lapse">
+            <input type="checkbox" id="toggle-loop-timelapse" aria-label="Loop time-lapse">
+            <span>Loop</span>
+          </label>
+        </div>
+        <div class="toggle-group" style="margin-top: 10px;">
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-network-shifts">
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-text">Show network shifts</span>
+        </div>
+        <div class="toggle-hint" id="network-shift-hint">Great-circle arcs for the 150 routes whose combined endpoint importance shifts most (of the 600 most important), coloured by direction.</div>
+      </div>
+
+      <div class="panel-block">
+        <div class="filter-heading">
+          <h3>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+            Filters
+          </h3>
+          <button type="button" class="reset-button" id="btn-reset-filters">Reset all</button>
+        </div>
+
+        <div class="panel-label">AIRPORT CLASS</div>
+        <div class="class-filters" id="class-filters-list">
+          <label class="class-filter">
+            <input type="checkbox" value="established_hub" checked>
+            <i class="class-dot hub"></i>
+            <span>Established Hub</span>
+            <span class="count" id="count-hub">0</span>
+          </label>
+          <label class="class-filter">
+            <input type="checkbox" value="emerging" checked>
+            <i class="class-dot emerging"></i>
+            <span>Emerging</span>
+            <span class="count" id="count-emerging">0</span>
+          </label>
+          <label class="class-filter">
+            <input type="checkbox" value="stable" checked>
+            <i class="class-dot stable"></i>
+            <span>Stable</span>
+            <span class="count" id="count-stable">0</span>
+          </label>
+          <label class="class-filter">
+            <input type="checkbox" value="declining" checked>
+            <i class="class-dot declining"></i>
+            <span>Declining</span>
+            <span class="count" id="count-declining">0</span>
+          </label>
+        </div>
+
+        <div class="filter-select">
+          <label for="filter-quality">DATA QUALITY</label>
+          <select id="filter-quality">
+            <option value="all">All data quality</option>
+            <option value="observed">Observed</option>
+            <option value="reconstructed">Reconstructed</option>
+            <option value="static_only">Static only</option>
+          </select>
+        </div>
+
+        <div class="filter-select" id="filter-region-wrap" style="display:none;">
+          <label for="filter-region">REGION</label>
+          <select id="filter-region">
+            <option value="all">All regions</option>
+          </select>
+        </div>
+
+        <div class="filter-select">
+          <label for="filter-confidence">CONFIDENCE</label>
+          <select id="filter-confidence">
+            <option value="all">All confidence levels</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="toggle-group" style="margin-top: 14px;">
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-quality-styling" checked>
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-text">Data quality marker styling</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <h3>IMPORTANCE SCORE</h3>
+        <div class="legend-bar"></div>
+        <div class="legend-scores">
+          <span>0 (Low)</span>
+          <span>50 (Moderate)</span>
+          <span>100 (High)</span>
+        </div>
+        <div class="legend-note" id="legend-airports-in-view">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="legend-view-count">0 airports in view</span>
+        </div>
+        <div class="legend-note">
+          Solid: Observed | Outline: Reconstructed | Ring: Static only
+        </div>
+      </div>
+
+      <div class="panel-block" id="about-card" style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px;">
+        <div class="panel-label">ABOUT THE INDEX</div>
+        <p class="about-text" id="about-text" style="font-size: 12px; line-height: 1.5; color: var(--muted-foreground);">
+          The Skyline Index evaluates global airport importance across route network centrality, annual traffic throughput, and regional market catchment.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Slide-over Airport Card -->
+    <aside class="airport-card glass" id="airport-card" aria-label="Airport card" style="display:none;">
+      <div class="panel-grip-handle" id="grip-airport-card" aria-label="Drag airport card" title="Drag to move, double click to reset"></div>
+      <div id="airport-card-body"></div>
+    </aside>
+    <aside class="airport-card glass country-card" id="country-card" aria-label="Country summary" style="display:none;"></aside>
+    <div class="selected-summary" id="selected-summary" style="display:none;">
+      <button type="button" class="btn-summary" id="btn-open-card">
+        <span id="summary-iata">SIN</span> : View card
+      </button>
+    </div>
+
+    <!-- Opportunity Radar Panel -->
+    <section class="radar-panel glass" id="radar-panel" role="tabpanel" style="display:none;">
+      <div class="radar-header">
+        <div class="radar-title-group">
+          <h2>Opportunity Radar</h2>
+          <p class="radar-disclaimer" id="radar-disclaimer">Candidate routes are generated from a gravity model and link prediction. Model candidate, not confirmed demand. Network data: OpenFlights 2014 and OpenSky 2019 to 2022.</p>
+        </div>
+        <div class="radar-tabs" role="tablist">
+          <button type="button" class="radar-tab-btn active" id="btn-radar-airline" data-view="airline">Airline Candidates</button>
+          <button type="button" class="radar-tab-btn" id="btn-radar-investor" data-view="investor">Investor Risers</button>
+          <button type="button" class="radar-tab-btn" id="btn-radar-tourism" data-view="tourism">Tourism Destinations</button>
+        </div>
+      </div>
+      <div class="radar-results" id="radar-results-list"></div>
+    </section>
+
+    <!-- Intelligence / Scenario / Methodology views (rendered lazily by window.SkylineIntel) -->
+    <section class="radar-panel view-panel glass" id="intel-panel" role="tabpanel" aria-labelledby="tab-nav-intel" style="display:none;"></section>
+    <section class="radar-panel view-panel glass" id="scenario-panel" role="tabpanel" aria-labelledby="tab-nav-scenario" style="display:none;"></section>
+    <section class="radar-panel view-panel glass" id="method-panel" role="tabpanel" aria-labelledby="tab-nav-method" style="display:none;"></section>
+
+    <!-- Legend pill (bottom-left) -->
+    <aside class="legend-pill glass" id="legend-pill" aria-label="Map legend">
+      <button type="button" class="legend-pill-toggle" id="btn-legend-toggle" aria-expanded="true" aria-controls="legend-pill-body">
+        <span>Legend</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="legend-pill-body" id="legend-pill-body">
+        <div class="legend-row legend-classes">
+          <span><i class="class-dot hub"></i>Hub</span>
+          <span><i class="class-dot emerging"></i>Emerging</span>
+          <span><i class="class-dot stable"></i>Stable</span>
+          <span><i class="class-dot declining"></i>Declining</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-size"><i style="width:6px;height:6px;"></i><i style="width:10px;height:10px;"></i><i style="width:14px;height:14px;"></i>Size = importance</span>
+          <span class="legend-ring"><i class="ring-solid"></i>Observed <i class="ring-outline"></i>Reconstructed <i class="ring-thin"></i>Static</span>
+        </div>
+        <div class="legend-network" id="legend-network-block" style="display:none;">
+          <span><i class="arc rising"></i>Rising route</span>
+          <span><i class="arc falling"></i>Falling route</span>
+          <span><i class="arc flat"></i>Flat</span>
+          <span class="legend-network-stats" id="legend-network-stats"></span>
+        </div>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Compare Drawer Overlay -->
+    <div class="compare-overlay" id="compare-overlay" style="display:none;">
+      <section class="compare-drawer" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+        <div class="compare-header">
+          <div>
+            <h2 id="compare-title">Airport comparison</h2>
+            <p>Two airports. Side by side trajectory and horizon comparison.</p>
+          </div>
+          <button type="button" class="close-btn" id="btn-close-compare" aria-label="Close comparison">&times;</button>
+        </div>
+        <div class="compare-columns" id="compare-columns">
+          <!-- Populated via JS -->
+        </div>
+        <p class="compare-disclaimer" id="compare-disclaimer">
+          Forecasts model 5 and 10 year importance changes using machine learning. Horizon 10 bands achieve 32.3 percent coverage and are labelled indicative only.
+        </p>
+      </section>
+    </div>
+
+    <!-- Bottom Center Zone (stacked reply panel, stat strip, and command bar) -->
+    <div class="bottom-center-zone" id="bottom-center-zone">
+      <div class="assistant-reply-panel glass" id="assistant-reply-panel" style="display:none;" role="region" aria-label="Skyline assistant history">
+        <div class="panel-grip-handle" id="grip-reply-panel" aria-label="Drag reply panel" title="Drag to move, double click to reset"></div>
+        <div class="reply-panel-header">
+          <span class="reply-panel-title">
+            <span class="assistant-status-dot"></span>
+            Skyline Assistant
+          </span>
+          <div class="reply-panel-actions">
+            <button type="button" class="assistant-settings-toggle" id="btn-assistant-settings-toggle" aria-label="Voice settings" title="Voice settings">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <button type="button" class="assistant-settings-toggle" id="btn-assistant-clear" aria-label="Clear conversation" title="Clear conversation">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+            <button type="button" class="reply-panel-close" id="btn-close-reply-panel" aria-label="Close assistant panel">&times;</button>
+          </div>
+        </div>
+        <div class="assistant-settings-view" id="assistant-settings-view" style="display:none;">
+          <div class="assistant-voice-field">
+            <label for="assistant-voice-select">Voice</label>
+            <select id="assistant-voice-select" class="assistant-voice-select" aria-label="Voice selection"></select>
+            <div class="voice-fallback-msg" id="reply-voice-fallback" style="display:none;">British voice not available on this device</div>
+          </div>
+          <div class="assistant-voice-field" id="reply-smart-mode-field" style="display:none;">
+            <label for="reply-toggle-smart-mode">Smart mode (Needle)</label>
+            <label class="toggle-checkbox-label">
+              <input type="checkbox" id="reply-toggle-smart-mode" aria-label="Toggle Smart Mode">
+              <span id="reply-smart-mode-status" style="font-size:11px;color:var(--muted);margin-left:6px;">Off</span>
+            </label>
+          </div>
+          <div class="assistant-voice-field" id="assistant-grounding-field">
+            <label>Answer source</label>
+            <div class="assistant-llm-note" id="assistant-grounding-note">All answers are computed locally from the project dataset (forecasts, opportunities, intelligence JSON). No external APIs are called.</div>
+          </div>
+          <details class="assistant-advanced" id="assistant-advanced">
+            <summary>Advanced: bring your own model (off by default, optional)</summary>
+          <div class="assistant-voice-field assistant-llm-field" id="assistant-llm-field">
+            <label for="assistant-llm-key">Bring your own model <span class="assistant-llm-note">optional · stored only in this browser (localStorage)</span></label>
+            <div class="assistant-llm-grid">
+              <select id="assistant-llm-provider" class="assistant-voice-select" aria-label="LLM provider">
+                <option value="openai">OpenAI-compatible</option>
+                <option value="gemini">Google Gemini</option>
+              </select>
+              <input type="text" id="assistant-llm-model" class="assistant-voice-select" placeholder="model, e.g. gpt-4o-mini" aria-label="LLM model" autocomplete="off">
+              <input type="text" id="assistant-llm-base" class="assistant-voice-select" placeholder="base URL (optional)" aria-label="LLM base URL" autocomplete="off">
+              <input type="password" id="assistant-llm-key" class="assistant-voice-select" placeholder="API key" aria-label="LLM API key" autocomplete="off">
+            </div>
+            <div class="assistant-llm-actions">
+              <button type="button" class="cp-chip" id="btn-assistant-llm-save">Save locally</button>
+              <button type="button" class="cp-chip" id="btn-assistant-llm-clear">Clear</button>
+              <span id="assistant-llm-status" class="assistant-llm-note">Local engine only</span>
+            </div>
+          </div>
+          </details>
+        </div>
+        <div class="reply-panel-body" id="assistant-history-list" aria-live="polite"></div>
+        <div class="assistant-typing" id="assistant-typing" style="display:none;" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="map-statistics" id="map-statistics">
+        <div class="panel-grip-handle" id="grip-map-statistics" aria-label="Drag statistics strip" title="Drag to move, double click to reset"></div>
+        <div class="map-statistics-eyebrow">
+          <span id="stat-horizon-label">Current baseline</span>
+          <strong id="stat-horizon-year">2025</strong>
+        </div>
+        <div class="map-statistics-content">
+          <div>
+            <strong id="stat-airports-count">0</strong>
+            <span>Airports</span>
+          </div>
+          <div>
+            <strong id="stat-emerging-count" class="class-emerging-text">0</strong>
+            <span>Emerging</span>
+          </div>
+          <div>
+            <strong id="stat-hubs-count" class="class-hub-text">0</strong>
+            <span>Hubs</span>
+          </div>
+          <div>
+            <strong id="stat-declining-count" class="class-declining-text">0</strong>
+            <span>Declining</span>
+          </div>
+        </div>
+      </div>
+      <div class="assistant-bar glass" id="assistant-bar">
+        <!-- Jarvis Voice Visualizer Canvas (docked on left side of chatbox) -->
+        <canvas id="assistant-visualizer" class="assistant-visualizer" width="320" height="320" aria-hidden="true" style="display:none;"></canvas>
+        <div class="panel-grip-handle grip-inline" id="grip-assistant-bar" aria-label="Drag assistant bar" title="Drag to move, double click to reset"></div>
+        <button type="button" class="assistant-orb" id="btn-assistant-orb" aria-label="Skyline voice assistant" title="Voice assistant orb">
+          <div class="orb-core"></div>
+          <div class="orb-ring"></div>
+        </button>
+
+        <form class="assistant-input-form" id="assistant-form" action="javascript:void(0);">
+          <input type="text" id="assistant-input" class="assistant-input" placeholder="Ask Skyline anything: which Indian airports grow most by 2035?" aria-label="Ask Skyline Copilot" autocomplete="off" />
+        </form>
+
+        <div class="assistant-waveform" id="assistant-waveform" aria-hidden="true" style="display:none;">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+          <span class="bar bar-4"></span>
+        </div>
+
+        <div class="assistant-actions">
+          <button type="button" class="assistant-action-btn" id="btn-assistant-mic" aria-label="Voice input" title="Voice input">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+          <button type="button" class="assistant-action-btn" id="btn-assistant-speaker" aria-label="Toggle voice output" title="Toggle voice output">
+            <svg id="speaker-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg id="speaker-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+  <script src="intel.js"></script>
+  <script src="scenario.js"></script>
+  <script src="copilot.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>
