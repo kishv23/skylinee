@@ -1,0 +1,31 @@
+# Environments and cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+.idea/
+.vscode/
+
+# Raw download cache
+data/raw/
+*.part
+*.cact
+
+# Local working notes and daily reports
+PROJECT_CONTEXT.md
+DECISIONS.md
+LIMITATIONS.md
+reports/day_*.md
+reports/panel_audit.txt
+
+# Scratch scripts
+check_*.py
+test_rule*.py
+update_notebook_*.py
+build_notebook.py
+fix_builder.py
+
+# Leftover local snapshot
+_to_delete/
